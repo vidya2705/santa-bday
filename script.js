@@ -59,7 +59,7 @@ function startExperience() {
 
 function loadQuestion() {
   let q = questions[current];
-  let quiz = document.getElementById("quiz");
+  quiz.classList.add("fade-in");
 
   quiz.innerHTML = `<h2>${q.q}</h2>`;
 
@@ -89,7 +89,23 @@ function showResult(q) {
   result.classList.remove("hidden");
 
   document.getElementById("memoryImg").src = q.img;
-  document.getElementById("message").innerText = q.msg;
+  typeWriter(q.msg);
+}
+function typeWriter(text) {
+  let i = 0;
+  let speed = 30;
+  let msgBox = document.getElementById("message");
+  msgBox.innerHTML = "";
+
+  function typing() {
+    if (i < text.length) {
+      msgBox.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, speed);
+    }
+  }
+
+  typing();
 }
 
 function nextQuestion() {
@@ -142,4 +158,16 @@ you’ll always be someone special in my life.
       console.log("Autoplay blocked:", err);
     });
   }, 2000);
+}
+for (let i = 0; i < 50; i++) {
+  let confetti = document.createElement("div");
+  confetti.classList.add("confetti");
+
+  confetti.style.left = Math.random() * 100 + "vw";
+  confetti.style.backgroundColor =
+    "hsl(" + Math.random() * 360 + ", 100%, 50%)";
+
+  confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+
+  document.body.appendChild(confetti);
 }
