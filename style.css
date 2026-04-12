@@ -115,18 +115,3 @@ button:active {
   transform: scale(0.95);
 }
 
-/* 🎉 Confetti */
-.confetti {
-  position: fixed;
-  width: 10px;
-  height: 10px;
-  background: red;
-  top: 0;
-  animation: fall 3s linear infinite;
-}
-
-@keyframes fall {
-  to {
-    transform: translateY(100vh);
-  }
-}
