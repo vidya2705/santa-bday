@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music/bg.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+  <div id="start">
+    <h1> Vanakamuda Maplaiyeeeee ❤️</h1>
+    <p>Before we start… one small thing 😌</p>
+    <button onclick="startExperience()">Play Music & Start 🎵</button>
+  </div>
+
+  <div id="quiz" class="hidden"></div>
+
+  <div id="result" class="hidden">
+    <img id="memoryImg" src="">
+    <p id="message"></p>
+    <button onclick="nextQuestion()">Next ➡️</button>
+  </div>
+
+  <div id="final" class="hidden">
+    <h2>Happy Birthday ❤️</h2>
+    <p id="finalMsg"></p>
+
+    <video id="finalVideo" width="300" controls playsinline>
+      <source src="video/final.mp4" type="video/mp4">
+    </video>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
